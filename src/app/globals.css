@@ -1,0 +1,194 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-status-pendente: var(--status-pendente);
+  --color-status-pendente-bg: var(--status-pendente-bg);
+  --color-status-andamento: var(--status-andamento);
+  --color-status-andamento-bg: var(--status-andamento-bg);
+  --color-status-entregue: var(--status-entregue);
+  --color-status-entregue-bg: var(--status-entregue-bg);
+  --color-status-cancelada: var(--status-cancelada);
+  --color-status-cancelada-bg: var(--status-cancelada-bg);
+  --color-camada-evento: var(--camada-evento);
+  --color-camada-educacional: var(--camada-educacional);
+  --color-camada-prazo: var(--camada-prazo);
+  --color-camada-cancelamento: var(--camada-cancelamento);
+  --color-camada-reuniao: var(--camada-reuniao);
+  --color-camada-feriado: var(--camada-feriado);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* Institucional: azul-marinho #1F3A5F, verde-azulado #0F766E, neutros ardósia */
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #1f3a5f;
+  --primary-foreground: #ffffff;
+  --secondary: #e2e8f0;
+  --secondary-foreground: #1e293b;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --accent: #e6f2f1;
+  --accent-foreground: #0f766e;
+  --destructive: #b91c1c;
+  --border: #e2e8f0;
+  --input: #cbd5e1;
+  --ring: #0f766e;
+  --chart-1: #1f3a5f;
+  --chart-2: #0f766e;
+  --chart-3: #b45309;
+  --chart-4: #7c3aed;
+  --chart-5: #b91c1c;
+  --radius: 0.5rem;
+  --sidebar: #1f3a5f;
+  --sidebar-foreground: #e2e8f0;
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #1f3a5f;
+  --sidebar-accent: #2b4a74;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #2b4a74;
+  --sidebar-ring: #5eead4;
+
+  /* Status (sempre com ícone e texto) */
+  --status-pendente: #92400e;
+  --status-pendente-bg: #fef3c7;
+  --status-andamento: #1d4ed8;
+  --status-andamento-bg: #dbeafe;
+  --status-entregue: #166534;
+  --status-entregue-bg: #dcfce7;
+  --status-cancelada: #b91c1c;
+  --status-cancelada-bg: #fee2e2;
+
+  /* Camadas do calendário (contraste AA sobre fundo claro) */
+  --camada-evento: #1f3a5f;
+  --camada-educacional: #0f766e;
+  --camada-prazo: #b45309;
+  --camada-cancelamento: #b91c1c;
+  --camada-reuniao: #6d28d9;
+  --camada-feriado: #475569;
+}
+
+.dark {
+  --background: #0b1220;
+  --foreground: #e2e8f0;
+  --card: #111a2e;
+  --card-foreground: #e2e8f0;
+  --popover: #111a2e;
+  --popover-foreground: #e2e8f0;
+  --primary: #93b4dd;
+  --primary-foreground: #0b1220;
+  --secondary: #1e293b;
+  --secondary-foreground: #e2e8f0;
+  --muted: #1e293b;
+  --muted-foreground: #a3b1c6;
+  --accent: #133b39;
+  --accent-foreground: #5eead4;
+  --destructive: #f87171;
+  --border: #243049;
+  --input: #334155;
+  --ring: #2dd4bf;
+  --chart-1: #93b4dd;
+  --chart-2: #2dd4bf;
+  --chart-3: #fbbf24;
+  --chart-4: #c4b5fd;
+  --chart-5: #f87171;
+  --sidebar: #0f1b2e;
+  --sidebar-foreground: #cbd5e1;
+  --sidebar-primary: #e2e8f0;
+  --sidebar-primary-foreground: #0f1b2e;
+  --sidebar-accent: #1c2d47;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #1c2d47;
+  --sidebar-ring: #2dd4bf;
+
+  --status-pendente: #fcd34d;
+  --status-pendente-bg: #3b2a0a;
+  --status-andamento: #93c5fd;
+  --status-andamento-bg: #172554;
+  --status-entregue: #86efac;
+  --status-entregue-bg: #0f2e1b;
+  --status-cancelada: #fca5a5;
+  --status-cancelada-bg: #3b1212;
+
+  --camada-evento: #93b4dd;
+  --camada-educacional: #5eead4;
+  --camada-prazo: #fbbf24;
+  --camada-cancelamento: #fca5a5;
+  --camada-reuniao: #c4b5fd;
+  --camada-feriado: #cbd5e1;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  .nao-imprimir, [data-slot="sidebar"], [data-slot="sidebar-gap"], header[data-topbar] { display: none !important; }
+  body { background: #fff; color: #000; }
+  main { padding: 0 !important; }
+  .imprimir-paisagem { page: paisagem; }
+}
+@page paisagem { size: A4 landscape; }
